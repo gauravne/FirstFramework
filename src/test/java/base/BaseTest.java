@@ -8,6 +8,7 @@ import java.util.Properties;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
@@ -36,8 +37,12 @@ public class BaseTest {
 		p.load(fr);
 		if(p.getProperty("browser").equalsIgnoreCase("chrome"))
 		{
+			ChromeOptions options = new ChromeOptions();
+			// DO NOT add --headless
+			driver = new ChromeDriver(options);
+			
 		WebDriverManager.chromedriver().setup();
-		 driver = new ChromeDriver();
+		// driver = new ChromeDriver();
 		 driver.get(p.getProperty("testurl"));
 		 driver.manage().window().maximize();
 		}
