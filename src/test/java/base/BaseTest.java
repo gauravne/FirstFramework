@@ -38,6 +38,10 @@ public class BaseTest {
 		if(p.getProperty("browser").equalsIgnoreCase("chrome"))
 		{
 			ChromeOptions options = new ChromeOptions();
+			
+			options.addArguments("--start-maximized");
+			options.addArguments("--disable-notifications");
+			options.addArguments("--remote-allow-origins=*");
 			// DO NOT add --headless
 			driver = new ChromeDriver(options);
 			
